@@ -1,0 +1,102 @@
+# Demo configuration for OptScale - no cloud credentials needed
+# secret should be permanent for cluster installation
+secrets:
+  cluster: fc83d31-461d-44c5-b4d5-41a32d6c36a1
+
+# Fix port configuration for NodePort services
+elk:
+  service:
+    logstash_tcp_port: 30001
+    logstash_udp_port: 30001
+
+# Demo mode - no cloud service credentials needed
+# service_credentials section is empty for demo purposes
+service_credentials: {}
+
+# encryption salt for encode user information
+encryption_salt: my~encypt10n~s@lt
+
+# SMTP server and credentials - empty for demo
+smtp:
+  server:
+  email:
+  login:
+  port:
+  password:
+  protocol:
+
+# Slack application credentials - empty for demo
+slacker:
+  slack_signing_secret:
+  slack_client_id:
+  slack_client_secret:
+
+# google calendar service settings - empty for demo
+google_calendar_service:
+  access_key:
+    type: service_account
+    project_id: optscale
+    private_key_id: eeee000
+    private_key: |
+      -----BEGIN PRIVATE KEY-----
+      -----END PRIVATE KEY-----
+    client_email: calendar-service@optscale.iam.gserviceaccount.com
+    client_id: ""
+    auth_uri: https://accounts.google.com/o/oauth2/auth
+    token_uri: https://oauth2.googleapis.com/token
+    auth_provider_x509_cert_url: https://www.googleapis.com/oauth2/v1/certs
+    client_x509_cert_url: https://www.googleapis.com/robot/v1/metadata/x509/calendar-service@optscale.iam.gserviceaccount.com
+
+# encryption key
+encryption_key: fffffxdddeadb33f
+
+# Demo mode - no OAuth clients needed
+auth:
+  google_oauth_client_id: ""
+  google_oauth_client_secret: ""
+  microsoft_oauth_client_id: ""
+
+ngui:
+  env:
+    build_mode: ""
+    google_oauth_client_id: ""
+    microsoft_oauth_client_id: ""
+    google_map_api_key: ""
+    ganalytics_id: ""
+    hotjar_id: ""
+
+elk:
+  env:
+    htpasswd_user: userforelk
+    htpasswd_pass: passwordforelk
+
+grafana:
+  env:
+    htpasswd_user: userforgrafana
+    htpasswd_pass: passwordforgrafana
+
+# Public ip of OptScale VM - using your local IP
+public_ip: 172.27.135.100
+
+ssl:
+  # set to false to not force ssl redirect on k8s ingress
+  force_redirect: false
+  # set to the name of your k8s secret which store the certificate
+  certificate_name: defaultcert
+  cert_manager:
+    # enable the cert-manager integration
+    enabled: false
+    # specify the name and the type of the issuer (issuer, cluster-issuer)
+    issuer:
+    issuer_type: issuer
+
+# Email verification is disabled for demo
+disable_email_verification: True
+
+# settings for password strength policy - minimal for demo
+password_strength_settings:
+  min_length: 6
+  min_lowercase: 1
+  min_uppercase: 1
+  min_digits: 1
+  min_special_chars: 0

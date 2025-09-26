@@ -20,7 +20,7 @@ WORKDIR /usr/src/app/server
 COPY jira_ui/server/package*.json ./
 RUN npm ci --ignore-scripts
 COPY jira_ui/server/ ./
-RUN ./scripts/prune_node_modules.sh
+# RUN chmod +x ./scripts/prune_node_modules.sh && ./scripts/prune_node_modules.sh
 
 # -------- Final stage --------
 FROM $IMAGE

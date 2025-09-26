@@ -24,8 +24,8 @@ WORKDIR /usr/src/app
 RUN pnpm run -r build
   
 # Prepare production dependencies for the server
-RUN pnpm deploy --filter=server --prod ./prod/server && \
-    ./prod/server/scripts/prune_node_modules.sh
+RUN pnpm deploy --filter=server --prod ./prod/server
+    # && ./prod/server/scripts/prune_node_modules.sh
 
 # Remove UI node_modules to save space
 # The UI will be served statically

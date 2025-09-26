@@ -10,5 +10,5 @@ RUN set -x \
 COPY docker_images/mariadb/galera /opt/galera/
 COPY docker_images/mariadb/docker-entrypoint.sh /usr/local/bin/
 
-ENTRYPOINT ["docker-entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["mysqld"]
